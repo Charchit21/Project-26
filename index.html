@@ -1,0 +1,45 @@
+<html>
+<head>
+  <title>Class Inheritance Example</title>
+</head>
+<body>
+  <h1>Class Property Display</h1>
+  <p id = "output"></p>
+  <p id = "output2"></p>
+
+  <script>
+    class Animal {
+      constructor(name) {
+        this.name = name;
+      }
+
+      
+      static species() {
+        return "This is an animal";
+      }
+
+      
+      getName() {
+        return this.name;
+      }
+    }
+
+
+    class Dog extends Animal {
+      constructor(name, breed) {
+        super(name);
+        this.breed = breed;
+      }
+
+      getDetails() {
+        return `Name: ${this.name}, Breed: ${this.breed}`;
+      }
+    }
+
+    const myDog = new Dog("Buddy", "Golden Retriever");
+    
+    document.getElementById("output").innerHTML = "<strong>Static Method:</strong> " + Animal.species();
+    document.getElementById("output2").innerHTML = "<strong>Dog Details:</strong>" + myDog.getDetails();
+  </script>
+</body>
+</html>
